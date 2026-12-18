@@ -34,7 +34,7 @@ body {
 h1 {
   font-family: "GothicPixels", monospace;
   font-weight: 500;
-  font-size: 64px;
+  font-size: 6.5vw;
   color: var(--base05);
   margin-left: 2.5vw;
 }
