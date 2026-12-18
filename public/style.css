@@ -19,10 +19,22 @@
 }
 
 body {
-  background-color: var(--base00);
+  background: var(--base00) url("acheron.gif") center / cover no-repeat fixed;
   color: var(--base05);
 }
 
+@font-face {
+  font-family: "GothicPixels";
+  src: url("fonts/GothicPixels.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 h1 {
-  color: var(--base0B);
+  font-family: "GothicPixels", monospace;
+  font-weight: 500;
+  font-size: 64px;
+  color: var(--base05);
+  margin-left: 2.5vw;
 }
