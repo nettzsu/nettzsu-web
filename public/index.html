@@ -3,72 +3,782 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MLXVII</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="Fliegt der Schnee mir in’s Gesicht, schüttl’ ich ihn herunter." />
+    <title>nettzsu // MLXVII</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="preload"
+      href="fonts/GothicPixels.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
   </head>
-  <body>
-    <video
-      id="background"
-      src="acheron.mp4"
-      poster="acheron.webp"
-      autoplay
-      muted
-      loop
-      playsinline
-      aria-hidden="true"></video>
-    <h1>nettzsu</h1>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <audio id="ambient" preload="none" loop>
       <source src="audio/ambient.ogg" type="audio/ogg; codecs=opus" />
       <source src="audio/ambient.m4a" type="audio/mp4; codecs=mp4a.40.2" />
     </audio>
-    <button
-      id="sound"
-      type="button"
-      aria-label="Background music"
-      aria-pressed="false">
-      <svg
-        viewBox="0 0 16 16"
-        width="32"
-        height="32"
-        aria-hidden="true"
-        fill="currentColor"
-        shape-rendering="crispEdges">
-        <path d="M0 5h3V4h1V3h1V2h1V1h2v14H6v-1H5v-1H4v-1H3v-1H0z" />
-        <path
-          class="muted"
-          d="M10 5h1v1h1v1h2V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-2v1h-1v1h-1V9h1V7h-1z" />
-        <path
-          class="playing"
-          d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 2h2v1h1v2h1v6h-1v2h-1v1h-2v-1h1v-1h1V4h-1V3h-1z" />
-      </svg>
-    </button>
-    <script>
-      const audio = document.querySelector("#ambient");
-      const sound = document.querySelector("#sound");
-      audio.volume = 0.3;
 
-      sound.addEventListener("click", async () => {
-        if (!audio.paused) {
-          audio.pause();
-          return;
-        }
-        try {
-          await audio.play();
-        } catch (error) {
-          if (error.name !== "AbortError")
-            sound.title = "Audio unavailable. Click to retry.";
-        }
-      });
+    <header id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          nettzsu
+          <span class="brand-num">MLXVII</span>
+        </a>
 
-      audio.addEventListener("playing", () => {
-        sound.ariaPressed = "true";
-        sound.title = "Pause music";
-      });
-      audio.addEventListener("pause", () => {
-        sound.ariaPressed = "false";
-        sound.title = "Play music";
-      });
-    </script>
+        <div class="header-actions">
+          <button
+            id="sound"
+            class="icon-btn"
+            type="button"
+            aria-label="Background music"
+            title="Play music"
+            aria-pressed="false">
+            <svg
+              viewBox="0 0 16 16"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="currentColor"
+              shape-rendering="crispEdges">
+              <path d="M0 5h3V4h1V3h1V2h1V1h2v14H6v-1H5v-1H4v-1H3v-1H0z" />
+              <path
+                class="muted"
+                d="M10 5h1v1h1v1h2V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-2v1h-1v1h-1V9h1V7h-1z" />
+              <path
+                class="playing"
+                d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 2h2v1h1v2h1v6h-1v2h-1v1h-2v-1h1v-1h1V4h-1V3h-1z" />
+            </svg>
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="nav-menu"
+            aria-expanded="false">
+            <svg
+              viewBox="0 0 16 16"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="currentColor"
+              shape-rendering="crispEdges">
+              <path
+                class="icon-menu"
+                d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z" />
+              <path
+                class="icon-close"
+                d="M3 3h2v1h1v1h1v1h2V5h1V4h1V3h2v2h-1v1h-1v1h-1v2h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V7H5V6H4V5H3z" />
+            </svg>
+          </button>
+        </div>
+
+        <nav id="nav-menu" class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a class="nav-link" href="#about">I. About</a></li>
+            <li><a class="nav-link" href="#works">II. Works</a></li>
+            <li><a class="nav-link" href="#chronicle">III. Chronicle</a></li>
+            <li><a class="nav-link" href="#contact">IV. Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="hero" class="section hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">MLXVII // MAXIMILIAN KUZNIATSOU</p>
+            <h1 class="hero-title">nettzsu</h1>
+            <p class="hero-subtitle">
+              Building software in Rust and Python, working with audio and
+              machine learning, with a focus on reproducible environments.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#works">Explore Works</a>
+              <a class="btn" href="#chronicle">Read Chronicle</a>
+            </div>
+          </div>
+
+          <div id="acheron-frame" class="portal" aria-hidden="true">
+            <video
+              id="acheron-video"
+              src="acheron.mp4"
+              poster="acheron.webp"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"></video>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section reveal">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true"><span>i</span></div>
+          <div class="section-head">
+            <h2 class="section-title">About</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="prose">
+              <p>
+                I studied music performance before moving into software
+                engineering. Most of my time goes into Rust, Python, and NixOS:
+                small CLI utilities, FastAPI services, and Nix flake templates I
+                use day to day.
+              </p>
+              <p>
+                Right now I am focused on audio software, signal processing, and
+                machine listening, especially sound event detection and audio
+                classification.
+              </p>
+            </div>
+
+            <dl class="dossier-grid">
+              <div class="dossier-row">
+                <dt>Identity</dt>
+                <dd>Maximilian Kuzniatsou (@nettzsu)</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Stack</dt>
+                <dd>Rust · Python · FastAPI · Nix</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Interests</dt>
+                <dd>Audio DSP · Machine Listening · Systems</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Environment</dt>
+                <dd>NixOS · niri · Neovim</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Region</dt>
+                <dd>Poland (Europe/Warsaw)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="section reveal">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true"><span>ii</span></div>
+          <div class="section-head">
+            <h2 class="section-title">Works</h2>
+          </div>
+
+          <div class="works-toolbar">
+            <div class="filter-bar" role="group" aria-label="Filter works">
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="all"
+                aria-pressed="true">
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="audio"
+                aria-pressed="false">
+                Audio
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="ml"
+                aria-pressed="false">
+                ML &amp; Data
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="systems"
+                aria-pressed="false">
+                Systems
+              </button>
+            </div>
+            <p
+              id="works-status"
+              class="works-status tabular"
+              aria-live="polite">
+              Showing 7 of 7 works
+            </p>
+          </div>
+
+          <div class="works-grid">
+            <article class="work-card" data-category="audio">
+              <div class="card-meta">
+                <span class="card-index">I</span>
+                <span class="card-cat">Audio</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">taktum</h3>
+              <p class="card-summary">
+                A lightweight, cross-platform terminal metronome written in Rust
+              </p>
+              <ul class="tag-list">
+                <li class="tag">metronome</li>
+                <li class="tag">nix-flake</li>
+                <li class="tag">ratatui-rs</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="taktum"
+                aria-label="Inspect taktum">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="audio">
+              <div class="card-meta">
+                <span class="card-index">II</span>
+                <span class="card-cat">Audio</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">sonorg</h3>
+              <p class="card-summary">
+                A tool for turning youtube videos and audio recordings into
+                org-mode notes
+              </p>
+              <ul class="tag-list">
+                <li class="tag">fastapi</li>
+                <li class="tag">gemini-api</li>
+                <li class="tag">nix-flake</li>
+                <li class="tag">org-mode</li>
+                <li class="tag">speech-to-text-transcription</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="sonorg"
+                aria-label="Inspect sonorg">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="ml">
+              <div class="card-meta">
+                <span class="card-index">III</span>
+                <span class="card-cat">ML &amp; Data</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">nix-ml-templates</h3>
+              <p class="card-summary">
+                Machine learning project templates for Nix users
+              </p>
+              <ul class="tag-list">
+                <li class="tag">jupyter</li>
+                <li class="tag">machine-learning</li>
+                <li class="tag">nix-flake</li>
+                <li class="tag">nix-templates</li>
+                <li class="tag">torch</li>
+                <li class="tag">uv2nix</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="nix-ml-templates"
+                aria-label="Inspect nix-ml-templates">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="ml">
+              <div class="card-meta">
+                <span class="card-index">IV</span>
+                <span class="card-cat">ML &amp; Data</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">bialystok-apartments-eda</h3>
+              <p class="card-summary">
+                Geospatial EDA of Białystok's rental apartment market, built
+                from apartment listings scraped from OLX.pl
+              </p>
+              <ul class="tag-list">
+                <li class="tag">eda</li>
+                <li class="tag">geospatial-visualization</li>
+                <li class="tag">jupyter</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="bialystok-apartments-eda"
+                aria-label="Inspect bialystok-apartments-eda">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="systems">
+              <div class="card-meta">
+                <span class="card-index">V</span>
+                <span class="card-cat">Systems</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">org-roam-ui.nvim</h3>
+              <p class="card-summary">
+                An interactive browser graph for org-roam.nvim notes
+              </p>
+              <ul class="tag-list">
+                <li class="tag">nvim-plugin</li>
+                <li class="tag">org-roam-ui</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="org-roam-ui.nvim"
+                aria-label="Inspect org-roam-ui.nvim">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="systems">
+              <div class="card-meta">
+                <span class="card-index">VI</span>
+                <span class="card-cat">Systems</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">nixfiles</h3>
+              <p class="card-summary">My personal Nix configuration files</p>
+              <ul class="tag-list">
+                <li class="tag">home-manager</li>
+                <li class="tag">nix-configuration</li>
+                <li class="tag">nix-dotfiles</li>
+                <li class="tag">nix-templates</li>
+                <li class="tag">nixos</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="nixfiles"
+                aria-label="Inspect nixfiles">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="work-card" data-category="audio">
+              <div class="card-meta">
+                <span class="card-index">VII</span>
+                <span class="card-cat">Audio</span>
+                <span class="card-year tabular">2026</span>
+              </div>
+              <h3 class="card-title">Phoevra</h3>
+              <p class="card-summary">
+                A MIDI software synthesizer written in Delphi (VCL)
+              </p>
+              <button
+                type="button"
+                class="btn btn-sm card-open"
+                data-work-id="Phoevra"
+                aria-label="Inspect Phoevra">
+                Inspect
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  shape-rendering="crispEdges">
+                  <path
+                    d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <nav
+            id="works-pagination"
+            class="works-pagination"
+            aria-label="Works pagination"
+            hidden>
+            <button
+              id="works-prev"
+              type="button"
+              class="btn btn-sm"
+              aria-label="Previous page">
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                aria-hidden="true"
+                fill="currentColor"
+                shape-rendering="crispEdges">
+                <path
+                  d="M6 3h2v2H7v1H6v1h8v2H6v1h1v1h1v2H6v-1H5v-1H4v-1H3V9H2V7h1V6h1V5h1V4h1z" />
+              </svg>
+              Prev
+            </button>
+            <span id="works-page-info" class="works-page-info tabular">
+              Page 1 / 2
+            </span>
+            <button
+              id="works-next"
+              type="button"
+              class="btn btn-sm"
+              aria-label="Next page">
+              Next
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                aria-hidden="true"
+                fill="currentColor"
+                shape-rendering="crispEdges">
+                <path
+                  d="M10 3H8v2h1v1h1v1H2v2h8v1H9v1H8v2h2v-1h1v-1h1v-1h1V9h1V7h-1V6h-1V5h-1V4h-1z" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      <section id="chronicle" class="section reveal">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true"><span>iii</span></div>
+          <div class="section-head">
+            <h2 class="section-title">Chronicle</h2>
+          </div>
+
+          <div class="chronicle-list">
+            <details class="chronicle-item" open>
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2026.12</span>
+                <span class="chronicle-code">LOG-06</span>
+                <span class="chronicle-heading">Launched nettzsu.tech</span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>
+                  Built this personal website in plain HTML, CSS, and JavaScript
+                  to keep projects, notes, and contact links in one place.
+                </p>
+              </div>
+            </details>
+
+            <details class="chronicle-item">
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2026.11</span>
+                <span class="chronicle-code">LOG-05</span>
+                <span class="chronicle-heading">Nix ML Flake Templates</span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>
+                  Put together Nix flake templates for Python (uv), FastAPI
+                  services, and Rust/C/C++ dev shells so new projects start with
+                  the same pinned environment.
+                </p>
+              </div>
+            </details>
+
+            <details class="chronicle-item">
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2026.10</span>
+                <span class="chronicle-code">LOG-04</span>
+                <span class="chronicle-heading">Switched to NixOS</span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>
+                  Moved my daily machine from Arch Linux to flake-based NixOS
+                  with Home Manager, niri, and Neovim so the whole setup stays
+                  declarative and easy to reproduce.
+                </p>
+              </div>
+            </details>
+
+            <details class="chronicle-item">
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2026.09</span>
+                <span class="chronicle-code">LOG-03</span>
+                <span class="chronicle-heading">Moved to Białystok</span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>Relocated to Białystok, Poland.</p>
+              </div>
+            </details>
+
+            <details class="chronicle-item">
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2023.11</span>
+                <span class="chronicle-code">LOG-02</span>
+                <span class="chronicle-heading">
+                  Mandatory Military Service
+                </span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>
+                  Completed mandatory military service from November 2023 to May
+                  2025, putting university studies on hold before returning to
+                  software development.
+                </p>
+              </div>
+            </details>
+
+            <details class="chronicle-item">
+              <summary class="chronicle-summary">
+                <span class="chronicle-date tabular">2023.06</span>
+                <span class="chronicle-code">LOG-01</span>
+                <span class="chronicle-heading">
+                  College Graduation &amp; BSUIR
+                </span>
+                <span class="chronicle-marker" aria-hidden="true"></span>
+              </summary>
+              <div class="chronicle-body">
+                <p>
+                  Graduated from Grodno State College of Arts in instrumental
+                  performance and enrolled in Software Engineering at BSUIR.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section reveal">
+        <div class="container">
+          <div class="section-divider" aria-hidden="true"><span>iv</span></div>
+          <div class="section-head">
+            <h2 class="section-title">Contact</h2>
+          </div>
+
+          <div class="contact-grid">
+            <p class="prose">
+              If you want to talk about a project, ML or audio work, or anything
+              on my GitHub, email is the easiest way to reach me.
+            </p>
+
+            <div class="contact-channels">
+              <div class="email-box">
+                <code class="email-address">
+                  maximiliankuzniatsou@gmail.com
+                </code>
+                <button
+                  id="copy-email"
+                  class="btn btn-sm"
+                  type="button"
+                  data-email="maximiliankuzniatsou@gmail.com"
+                  aria-label="Copy email address">
+                  <svg
+                    viewBox="0 0 16 16"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                    fill="currentColor"
+                    shape-rendering="crispEdges">
+                    <path
+                      class="icon-copy"
+                      d="M2 2h9v2h-1V3H3v7h1v1H2zM5 5h9v9H5zM6 6v7h7V6z" />
+                    <path
+                      class="icon-check"
+                      d="M12 3h2v2h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H5v-1H4v-1H3V9H2V7h2v1h1v1h2V8h1V7h1V6h1V5h1V4h1z" />
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <p
+                id="copy-feedback"
+                class="copy-feedback"
+                role="status"
+                aria-live="polite"></p>
+
+              <ul class="social-links">
+                <li>
+                  <a
+                    href="https://github.com/nettzsu"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                      fill="currentColor"
+                      shape-rendering="crispEdges">
+                      <path
+                        d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://x.com/mlxviikuznetsov"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X (@mlxviikuznetsov)">
+                    x.com
+                    <svg
+                      viewBox="0 0 16 16"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                      fill="currentColor"
+                      shape-rendering="crispEdges">
+                      <path
+                        d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer" class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">
+          Maximilian Kuzniatsou // nettzsu ·
+          <span class="tabular">MLXVII</span>
+        </p>
+        <p class="footer-hint">
+          Press
+          <kbd>M</kbd>
+          for ambient audio
+        </p>
+        <a class="back-to-top" href="#top">
+          Top
+          <svg
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            aria-hidden="true"
+            fill="currentColor"
+            shape-rendering="crispEdges">
+            <path
+              d="M7 2h2v1h1v1h1v1h1v1h1v1h-2V6h-1V5H9v9H7V5H6v1H5v1H3V6h1V5h1V4h1V3h1z" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <dialog id="work-dialog" class="work-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-panel">
+        <div class="dialog-header">
+          <div class="dialog-meta">
+            <span id="dialog-index"></span>
+            <span id="dialog-category"></span>
+            <span id="dialog-year" class="tabular"></span>
+          </div>
+          <button
+            id="dialog-close"
+            class="icon-btn"
+            type="button"
+            aria-label="Close dialog">
+            <svg
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              fill="currentColor"
+              shape-rendering="crispEdges">
+              <path
+                d="M3 3h2v1h1v1h1v1h2V5h1V4h1V3h2v2h-1v1h-1v1h-1v2h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V7H5V6H4V5H3z" />
+            </svg>
+          </button>
+        </div>
+        <h3 id="dialog-title" class="dialog-title"></h3>
+        <p id="dialog-body" class="dialog-body"></p>
+        <div class="dialog-footer">
+          <ul id="dialog-tags" class="tag-list"></ul>
+          <a
+            id="dialog-link"
+            class="btn btn-sm"
+            href="https://github.com/nettzsu"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub
+            <svg
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              aria-hidden="true"
+              fill="currentColor"
+              shape-rendering="crispEdges">
+              <path
+                d="M6 3h7v7h-2V7h-1v1H9v1H8v1H7v1H6v1H5v1H3v-2h1v-1h1V9h1V8h1V7h1V6h1V5H6z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
