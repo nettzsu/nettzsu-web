@@ -34,15 +34,15 @@ body {
 h1 {
   font-family: "GothicPixels", monospace;
   font-weight: 500;
-  font-size: 6.5vw;
+  font-size: clamp(2.5rem, 6.5vw, 8rem);
   color: var(--base05);
-  margin-left: 2.5vw;
+  margin-left: clamp(20px, 2.5vw, 48px);
 }
 
 #sound {
   position: fixed;
-  right: max(20px, 2.5vw);
-  bottom: max(20px, 2.5vh);
+  right: clamp(20px, 2.5vw, 48px);
+  bottom: clamp(20px, 2.5vh, 48px);
   display: grid;
   place-items: center;
   width: 48px;
