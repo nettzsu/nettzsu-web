@@ -1,50 +1,74 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MLXVII</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-</head>
-<body>
-  <h1>nettzsu</h1>
-  <audio id="ambient" preload="none" loop>
-    <source src="audio/ambient.ogg" type="audio/ogg; codecs=opus" />
-    <source src="audio/ambient.m4a" type="audio/mp4; codecs=mp4a.40.2" />
-  </audio>
-  <button id="sound" type="button" aria-label="Background music" aria-pressed="false">
-    <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
-      <path d="M0 5h3V4h1V3h1V2h1V1h2v14H6v-1H5v-1H4v-1H3v-1H0z" />
-      <path class="muted" d="M10 5h1v1h1v1h2V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-2v1h-1v1h-1V9h1V7h-1z" />
-      <path class="playing" d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 2h2v1h1v2h1v6h-1v2h-1v1h-2v-1h1v-1h1V4h-1V3h-1z" />
-    </svg>
-  </button>
-  <script>
-    const audio = document.querySelector("#ambient");
-    const sound = document.querySelector("#sound");
-    audio.volume = 0.3;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MLXVII</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <video
+      id="background"
+      src="acheron.mp4"
+      poster="acheron.webp"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"></video>
+    <h1>nettzsu</h1>
+    <audio id="ambient" preload="none" loop>
+      <source src="audio/ambient.ogg" type="audio/ogg; codecs=opus" />
+      <source src="audio/ambient.m4a" type="audio/mp4; codecs=mp4a.40.2" />
+    </audio>
+    <button
+      id="sound"
+      type="button"
+      aria-label="Background music"
+      aria-pressed="false">
+      <svg
+        viewBox="0 0 16 16"
+        width="32"
+        height="32"
+        aria-hidden="true"
+        fill="currentColor"
+        shape-rendering="crispEdges">
+        <path d="M0 5h3V4h1V3h1V2h1V1h2v14H6v-1H5v-1H4v-1H3v-1H0z" />
+        <path
+          class="muted"
+          d="M10 5h1v1h1v1h2V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-2v1h-1v1h-1V9h1V7h-1z" />
+        <path
+          class="playing"
+          d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 2h2v1h1v2h1v6h-1v2h-1v1h-2v-1h1v-1h1V4h-1V3h-1z" />
+      </svg>
+    </button>
+    <script>
+      const audio = document.querySelector("#ambient");
+      const sound = document.querySelector("#sound");
+      audio.volume = 0.3;
 
-    sound.addEventListener("click", async () => {
-      if (!audio.paused) {
-        audio.pause();
-        return;
-      }
-      try {
-        await audio.play();
-      } catch (error) {
-        if (error.name !== "AbortError") sound.title = "Audio unavailable. Click to retry.";
-      }
-    });
+      sound.addEventListener("click", async () => {
+        if (!audio.paused) {
+          audio.pause();
+          return;
+        }
+        try {
+          await audio.play();
+        } catch (error) {
+          if (error.name !== "AbortError")
+            sound.title = "Audio unavailable. Click to retry.";
+        }
+      });
 
-    audio.addEventListener("playing", () => {
-      sound.ariaPressed = "true";
-      sound.title = "Pause music";
-    });
-    audio.addEventListener("pause", () => {
-      sound.ariaPressed = "false";
-      sound.title = "Play music";
-    });
-  </script>
-</body>
+      audio.addEventListener("playing", () => {
+        sound.ariaPressed = "true";
+        sound.title = "Pause music";
+      });
+      audio.addEventListener("pause", () => {
+        sound.ariaPressed = "false";
+        sound.title = "Play music";
+      });
+    </script>
+  </body>
 </html>
