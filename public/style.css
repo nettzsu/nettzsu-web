@@ -1120,6 +1120,12 @@ details[open] .chronicle-heading {
   margin: 0;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .footer-hint {
+    display: none;
+  }
+}
+
 kbd {
   display: inline-block;
   padding: 1px 6px;
