@@ -38,3 +38,29 @@ h1 {
   color: var(--base05);
   margin-left: 2.5vw;
 }
+
+#sound {
+  position: fixed;
+  right: max(20px, 2.5vw);
+  bottom: max(20px, 2.5vh);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--base05);
+  cursor: pointer;
+}
+
+#sound:hover,
+#sound:focus-visible,
+#sound[aria-pressed="true"] {
+  color: var(--base0B);
+}
+
+#sound[aria-pressed="false"] .playing,
+#sound[aria-pressed="true"] .muted {
+  display: none;
+}
