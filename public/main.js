@@ -114,12 +114,12 @@
 
     audio.addEventListener("playing", () => {
       sound.setAttribute("aria-pressed", "true");
-      sound.title = "Pause music";
+      sound.title = "Pause music (M)";
     });
 
     audio.addEventListener("pause", () => {
       sound.setAttribute("aria-pressed", "false");
-      sound.title = "Play music";
+      sound.title = "Play music (M)";
     });
 
     document.addEventListener("keydown", (e) => {

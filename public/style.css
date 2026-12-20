@@ -1123,25 +1123,8 @@ details[open] .chronicle-heading {
   gap: 16px;
 }
 
-.footer-meta,
-.footer-hint {
+.footer-meta {
   margin: 0;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .footer-hint {
-    display: none;
-  }
-}
-
-kbd {
-  display: inline-block;
-  padding: 1px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  background: var(--base01);
-  border: 1px solid var(--base03);
-  color: var(--base05);
 }
 
 .back-to-top {
