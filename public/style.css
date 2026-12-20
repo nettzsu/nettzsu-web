@@ -415,11 +415,19 @@ svg {
 }
 
 .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 12px;
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--base08);
+}
+
+.eyebrow svg {
+  transform: translateY(-1px);
 }
 
 .hero-title {
@@ -1115,7 +1123,7 @@ details[open] .chronicle-heading {
   gap: 16px;
 }
 
-.footer-brand,
+.footer-meta,
 .footer-hint {
   margin: 0;
 }
