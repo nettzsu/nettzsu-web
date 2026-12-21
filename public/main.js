@@ -5,7 +5,7 @@
     taktum: {
       index: "I",
       title: "taktum",
-      category: "Audio · Rust",
+      category: "Audio",
       year: "2026",
       body: "A lightweight, cross-platform terminal metronome written in Rust. Synthesizes 48 kHz sinusoidal downbeat (880 Hz) and beat (440 Hz) clicks with attack/release envelopes via rodio and clap, packaged as a Nix flake.",
       tags: ["metronome", "nix-flake", "ratatui-rs"],
@@ -14,7 +14,7 @@
     sonorg: {
       index: "II",
       title: "sonorg",
-      category: "Audio · Python",
+      category: "Audio",
       year: "2026",
       body: "A tool for turning youtube videos and audio recordings into org-mode notes. Built with FastAPI, yt-dlp, local faster-whisper transcription, and Nix flakes.",
       tags: [
@@ -29,7 +29,7 @@
     "nix-ml-templates": {
       index: "III",
       title: "nix-ml-templates",
-      category: "ML & Data · Nix",
+      category: "ML & Data",
       year: "2026",
       body: "Machine learning project templates for Nix users. Flake starters with uv2nix, Jupyter, and PyTorch for pinned Python environments.",
       tags: [
@@ -45,7 +45,7 @@
     "bialystok-apartments-eda": {
       index: "IV",
       title: "bialystok-apartments-eda",
-      category: "ML & Data · Jupyter",
+      category: "ML & Data",
       year: "2026",
       body: "Geospatial EDA of Białystok's rental apartment market, built from apartment listings scraped from OLX.pl.",
       tags: ["eda", "geospatial-visualization", "jupyter"],
@@ -54,7 +54,7 @@
     "org-roam-ui.nvim": {
       index: "V",
       title: "org-roam-ui.nvim",
-      category: "Systems · TypeScript",
+      category: "Systems",
       year: "2026",
       body: "An interactive browser graph for org-roam.nvim notes.",
       tags: ["nvim-plugin", "org-roam-ui"],
@@ -63,7 +63,7 @@
     nixfiles: {
       index: "VI",
       title: "nixfiles",
-      category: "Systems · Nix",
+      category: "Systems",
       year: "2026",
       body: "My personal Nix configuration files, covering NixOS, Home Manager, niri, Neovim, and per-language dev shells.",
       tags: [
@@ -78,7 +78,7 @@
     Phoevra: {
       index: "VII",
       title: "Phoevra",
-      category: "Audio · Pascal",
+      category: "Audio",
       year: "2026",
       body: "A MIDI software synthesizer written in Delphi (VCL). Built as a university coursework project at BSUIR.",
       tags: [],
