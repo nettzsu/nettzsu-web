@@ -21,9 +21,7 @@
   --bg-void: var(--base00);
   --bg-abyss: #090e16;
   --font-display: "GothicPixels", ui-monospace, monospace;
-  --font-mono:
-    ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Mono", Menlo,
-    Consolas, "Liberation Mono", monospace;
+  --font-mono: "Departure Mono", ui-monospace, monospace;
 
   /* Fluid type scale */
   --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
@@ -41,6 +39,14 @@
   font-family: "GothicPixels";
   src: url("assets/fonts/GothicPixels.ttf") format("truetype");
   font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("assets/fonts/DepartureMono-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -73,9 +79,17 @@ body {
   background-color: var(--bg-void);
   color: var(--base05);
   font-family: var(--font-mono);
+  font-synthesis: none;
   font-size: var(--text-base);
   line-height: 1.7;
   overflow-x: clip;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
 }
 
 ::selection {
