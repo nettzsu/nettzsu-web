@@ -441,7 +441,7 @@ svg {
 }
 
 .eyebrow svg {
-  transform: translateY(-1px);
+  color: var(--base05);
 }
 
 .hero-title {
@@ -871,7 +871,6 @@ p.prose {
 .dialog-meta svg {
   color: var(--base08);
   opacity: 0.6;
-  transform: translateY(-1px);
 }
 
 .dialog-title {
