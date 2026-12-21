@@ -1048,7 +1048,7 @@ details[open] .chronicle-heading {
 
 .email-box {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1059,10 +1059,31 @@ details[open] .chronicle-heading {
 }
 
 .email-address {
+  min-width: 0;
   color: var(--base0B);
   font-size: var(--text-sm);
-  word-break: break-all;
+  overflow-wrap: anywhere;
   text-decoration: none;
+}
+
+#copy-email {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .email-box {
+    gap: 10px;
+  }
+
+  #copy-email {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  #copy-email span {
+    display: none;
+  }
 }
 
 #copy-email:not([data-copied="true"]) .icon-check,
