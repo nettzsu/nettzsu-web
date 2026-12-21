@@ -93,7 +93,7 @@
     const sound = document.getElementById("sound");
     if (!audio || !sound) return;
 
-    audio.volume = 0.3;
+    audio.volume = 1.0;
 
     const toggleAudio = async () => {
       if (!audio.paused) {
