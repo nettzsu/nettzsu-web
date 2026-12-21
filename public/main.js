@@ -7,7 +7,7 @@
       title: "taktum",
       category: "Audio",
       year: "2026",
-      body: "A lightweight, cross-platform terminal metronome written in Rust. Synthesizes 48 kHz sinusoidal downbeat (880 Hz) and beat (440 Hz) clicks with attack/release envelopes via rodio and clap, packaged as a Nix flake.",
+      body: "A lightweight, cross-platform terminal metronome written in Rust. Synthesizes 48 kHz sinusoidal downbeat (F5, 698.46 Hz) and beat (F4, 349.23 Hz) clicks with fade envelopes and sample-based timing via rodio, with a ratatui TUI, clap CLI, and Nix flake.",
       tags: ["metronome", "nix-flake", "ratatui-rs"],
       url: "https://github.com/nettzsu/taktum",
     },
