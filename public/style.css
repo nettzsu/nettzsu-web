@@ -875,12 +875,9 @@ p.prose {
 
 .dialog-title {
   margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-synthesis: none;
   font-size: var(--text-xl);
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  font-weight: 500;
+  line-height: 1.3;
   color: var(--base0B);
 }
 
